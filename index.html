@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prasanna's Project Hub — DhanPusthak, TetherPass &amp; Ecosystem</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>Project Hub</h1>
+          <p class="subtitle">Unified catalog of local apps, extensions &amp; analytics tools</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="view-switcher" role="tablist" aria-label="View mode">
+          <button class="view-btn active" data-view="grid" role="tab" aria-selected="true">Cards</button>
+          <button class="view-btn" data-view="table" role="tab" aria-selected="false">Matrix</button>
+          <button class="view-btn" data-view="schemas" role="tab" aria-selected="false">Schemas &amp; Security</button>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Strip -->
+    <section class="stats-grid" id="statsGrid" aria-label="Portfolio summary">
+      <!-- Populated by app.js -->
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search projects, features, tech stack, package ID, or sheets..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="sort-wrap">
+        <label for="sortSelect">Sort:</label>
+        <select id="sortSelect">
+          <option value="recent">Most Recent</option>
+          <option value="commits">Most Commits</option>
+          <option value="files">Most Source Files</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Category Filter Pills -->
+    <section class="filter-pills" id="filterPills" aria-label="Filter by technology or domain">
+      <!-- Populated by app.js -->
+    </section>
+
+    <!-- View 1: Cards Grid -->
+    <section id="gridView" class="projects-grid">
+      <!-- Populated by app.js -->
+    </section>
+
+    <!-- View 2: Comparison Matrix Table -->
+    <section id="tableView" class="table-section hidden">
+      <div class="table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Version</th>
+              <th>Stack</th>
+              <th>Storage &amp; Backend</th>
+              <th>Security / Auth</th>
+              <th>Commits</th>
+              <th>Files</th>
+              <th>Updated</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View 3: Schemas & Security Architecture -->
+    <section id="schemasView" class="schemas-grid hidden">
+      <!-- Populated by app.js -->
+    </section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🧭</div>
+      <h3>No matching projects</h3>
+      <p>Try clearing your search query or selecting a different filter.</p>
+      <button id="resetFiltersBtn" class="btn-primary">Reset Filters</button>
+    </div>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close" aria-label="Close modal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="footer container">
+    <span>Generated from local project repositories on 2026-12-31</span>
+    <span>•</span>
+    <span>Click any project card for full features, schemas, dependencies &amp; privacy policies</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
